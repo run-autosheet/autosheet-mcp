@@ -1,4 +1,4 @@
-# Autosheet MCP setup: Claude (claude.md)
+# Autosheet MCP setup: Claude (claude-apps.md)
 
 Generated from the README at [https://github.com/run-autosheet/autosheet-mcp](https://github.com/run-autosheet/autosheet-mcp) (commit 764e1e3, 2026-10-10). Do not edit by hand.
 
