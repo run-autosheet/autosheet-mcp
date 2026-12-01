@@ -108,7 +108,7 @@ Follow the instructions for your ChatGPT account type:
 
 1. Click **Continue to Autosheet**.
 
-   ![Connect ChatGPT to Autosheet MCP](docs/images/chatgpt-plugins-autosheet-connect.png)
+   [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
@@ -170,7 +170,7 @@ The Autosheet plugin is now available to your workspace members. To connect to A
 
   1. Click **Continue to Autosheet**.
 
-     ![Connect ChatGPT to Autosheet MCP](docs/images/chatgpt-plugins-autosheet-connect.png)
+     [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
 
   1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
@@ -206,7 +206,7 @@ You can now [use Autosheet](#using-autosheet) in ChatGPT as well as in Codex, in
 
 1. Click **Continue to Autosheet**.
 
-   ![Connect ChatGPT to Autosheet MCP](docs/images/chatgpt-plugins-autosheet-connect.png)
+   [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
