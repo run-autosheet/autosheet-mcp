@@ -7,7 +7,6 @@ Some clients, including Claude Code, pass only the structured response to the mo
 ```text
 Agent 9f3c1a4e-7d20-4b6e-8c11-2a5f0e93b7d4
 Status: busy
-Usage so far: $0.0559 (turn still running)
 
 User: In the "Pipeline" tab, add a "Weighted Value" column at the end that multiplies Deal Size by Probability, then sort the sheet by that column descending.
 Assistant: I'll check the Pipeline tab's headers first so the new column picks up the existing formats.
@@ -86,7 +85,6 @@ Action required [SPREADSHEET_NOT_NATIVE]: This file is an Excel file stored in G
 ```text
 Agent 1a3e43da-71b5-44c3-86f7-3a869b13e817
 Status: available
-Usage: $0.0559
 
 User: Fill column C with a one-line description for each product in B2:B41.
 Assistant: I'll read the product column first, then generate the descriptions into C.
@@ -142,7 +140,6 @@ Assistant: Done — 40 descriptions written to column C.
 ```text
 Agent 1a3e43da-71b5-44c3-86f7-3a869b13e817
 Status: busy
-Usage so far: $0.0559 (turn still running)
 
 User: Fill column C with a one-line description for each product in B2:B41.
 Assistant: I'll read the product column first, then generate the descriptions into C.
@@ -200,7 +197,6 @@ The agent is still working — this is a progress snapshot, not a failure. Poll 
 ```text
 Agent 9f3c1a4e-7d20-4b6e-8c11-2a5f0e93b7d4
 Status: available
-Usage: $0.0231
 
 User: Now highlight any row where Weighted Value is above 50000 in bold on a green fill.
 Assistant: I'll apply conditional formatting across the data rows so new deals inherit the rule too.
