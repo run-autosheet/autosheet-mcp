@@ -27,7 +27,7 @@
     "spreadsheet-consolidation",
     "mcp"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/run-autosheet/autosheet-mcp",
   "supportUrl": "https://support.autosheet.com/hc/en-us/requests/new",
   "privacyPolicyUrl": "https://talarian.io/privacy-policy",
