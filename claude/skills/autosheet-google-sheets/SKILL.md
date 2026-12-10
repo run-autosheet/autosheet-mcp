@@ -35,7 +35,6 @@ The agent works directly on the user's spreadsheet and applies changes by defaul
 - Prompt the user for permission before any step they did not explicitly request that deletes or clears pre-existing data, deletes a pre-existing sheet, or overwrites existing data.
 - When a task involves deleting or clearing data, ask the agent in the same prompt to list every column, row range, or sheet it deleted or cleared, sheet by sheet. Check the list for anything outside the task.
 - To regenerate a bulk column, write to a new column, or prompt the user for permission before clearing the old data.
-- Before a bulk run over more than 500 rows, have the agent process a few rows first. Show the user the sample and prompt them for permission before the full run, unless they have asked you not to stop for permission. If they explicitly ask what the full run will cost, project it (see "How to track usage costs").
 - Before a large merge, split, or reclassification that depends on a business decision the user has not made, such as whether a company's branches count as one supplier, show the user the evidence and ask them to decide.
 - Fix failed or incorrect rows one pass at a time: In each follow-up, ask the agent to regenerate the failing rows once and check them once. Review the outcome and usage before asking for another pass, and check the row counts: If a pass processes fewer rows than expected, or none, its row filter did not match as intended, so do not treat it as successful. Prefer formula checks for literal rules. If failures keep recurring, stop and ask the user how to proceed.
 - If something went wrong, tell the user they can restore an earlier version from the spreadsheet's version history. Warn them that restoring also reverts every later change, including other people's.
@@ -44,7 +43,7 @@ The user's explicit instructions take precedence over the above defaults.
 
 ## How to run an Autosheet agent
 
-An Autosheet agent is autonomous. It explores the spreadsheet, and locates and inspects the relevant sheets and ranges. You do not need to compute ranges, row numbers, or per-cell values for it. It plans and performs read and write operations as needed, and verifies the results. To get a plan or a preview of a write operation, request it explicitly. If the task is very large or ambitious, break it down into several follow-ups.
+An Autosheet agent is autonomous. It explores the spreadsheet, and locates and inspects the relevant sheets and ranges. You do not need to compute ranges, row numbers, or per-cell values for it. It plans and performs read and write operations as needed, and verifies the results. To get a plan or a preview of a write operation, request it explicitly. If the task is very large or ambitious, break it down into several follow-ups. Keep the prompt close to the user's own wording and pass only the part of their request that concerns the agent's spreadsheet. Add only context the agent cannot see and what this skill requires. Beyond that, do not add methods, checks, or reporting the user did not ask for. Do not add restrictions, such as "read-only" or "do not modify", unless the user asked for them. When the user says not to modify the sheet, pass it as they said it: the agent may still compute in a temporary tab, as long as it deletes it afterwards.
 
 ### Running and waiting
 
@@ -75,7 +74,7 @@ If a usage or spending limit interrupts a running agent, keep its agent_id. Once
 
 ### Checking the agent's work
 
-The agent will usually not return range data to you, because that would be very token inefficient. If you want to check specific values or formulas, ask for them explicitly, but sparingly. Having the agent build or read back wide helper tables is also expensive. Prefer narrow helper columns and count-based checks, such as COUNTIF or COUNTUNIQUE, over reading ranges back.
+The agent checks its own work and does not return range data. Beyond what this skill requires, do not ask it for checks or reports the user did not request: each one adds paid steps. If the user wants to see specific values or formulas, ask the agent for them.
 
 ## Tool results
 
@@ -87,11 +86,11 @@ If you need to interpret a response field that isn't explained here, read refere
 
 ## What an Autosheet agent can and cannot do
 
-The agent handles everyday spreadsheet work and row-by-row bulk processing with AI across large datasets, and it can search the web and cite its sources. The agent generates the output for each row; do not produce the results yourself and pass them to the agent to write. The agent usually knows when to use AI processing versus deterministic formulas, but you can explicitly request either. When a column is a fixed function of another column, such as a label from an ID, ask for a lookup formula, not AI processing, and have the agent check the result with a formula before you report success.
+The agent handles everyday spreadsheet work and row-by-row bulk processing with AI across large datasets, and it can search the web and cite its sources. The agent generates the output for each row; do not produce the results yourself and pass them to the agent to write. The agent usually knows when to use AI processing versus deterministic formulas, but you can explicitly request either. When the result follows from fixed rules, such as a label from an ID or a reformatted phone number, tell the agent to prefer formulas over AI processing.
 
 Before asking the agent for stock, index, fund, currency, or crypto data in a spreadsheet, read references/googlefinance.md.
 
-The agent cannot work directly on Excel or CSV files, read the content of a specific URL, analyze images, show sources for bulk web enrichment, record or run macros, run Apps Script or other add-ons, copy sheets between spreadsheets (use autosheet_copy_tab_from_one_spreadsheet_to_another instead), export, download, convert, or create files, or choose an AI model per call. Before you work around one of these limits, or tell the user that something is not possible, read references/limits-and-workarounds.md.
+The agent cannot work directly on Excel or CSV files, read the content of a specific URL, analyze images inserted in cells, show sources for bulk web enrichment, record or run macros, run Apps Script or other add-ons, copy sheets between spreadsheets (use autosheet_copy_tab_from_one_spreadsheet_to_another instead), export, download, convert, or create files, or choose an AI model per call. Before you work around one of these limits, or tell the user that something is not possible, read references/limits-and-workarounds.md.
 
 ## Bulk AI processing and enrichment
 
@@ -99,7 +98,7 @@ The agent can bulk-process hundreds of thousands of rows, one row at a time, wit
 
 - For categorization, give the exact allowed labels and ask the agent to enforce them. An answer that matches no label is replaced with the closest one, so include a fallback label such as "Other" if some rows may fit none.
 - Each row is processed on its own and produces one cell. State the exact format for each output column, such as allowed values, number or date format, maximum length, or language. Several outputs per row means several output columns, each processed separately. Do not ask the bulk step for anything that compares rows, such as unique values, no repetition, or sequential numbering: The bulk step cannot see other rows. Handle those with formulas or a separate step.
-- Some bulk workflows need planning: categorization with a large taxonomy, fuzzy matching and deduplication, bulk web enrichment, content generation under constraints or with varied outputs, and translation with a large glossary. For these, have the agent preview the whole chain on a few rows before any full run, following "Before changing data or spending credits".
+- Some bulk workflows need planning: categorization with a large taxonomy, fuzzy matching and deduplication, bulk web enrichment, content generation under constraints or with varied outputs, and translation with a large glossary. For these, have the agent preview the whole chain on a few rows before any full run.
 
 For how bulk processing works and how to plan these workflows, read references/bulk-processing.md.
 
@@ -109,7 +108,7 @@ Every start and follow-up call runs a paid agent turn. The copy and account tool
 
 Structured results report the cost: usage holds the finished turn's cost in nano-dollars (divide by 1,000,000,000), and usage_so_far holds the running subtotal of an in-progress turn, not the cost of the turn. The text summary does not report the cost.
 
-The agent cannot estimate the cost of a future run from scratch. If the user explicitly asks what a full bulk run will cost, take the usage of a preview on a few rows and multiply it by the ratio of total rows to preview rows.
+The agent cannot estimate the cost of a future run from scratch. If the user explicitly asks what a full bulk run will cost, run a preview on a few rows, multiply its usage.tool_usage by the ratio of total rows to preview rows, and add its usage.agent_usage once: the agent's own work does not grow with the row count.
 
 ## Patterns and pitfalls
 
