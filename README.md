@@ -51,6 +51,7 @@ Bundled skills provide workflow instructions alongside the MCP tools. Skill avai
 | `autosheet_get_agent` | Reports whether an agent is available or busy, and returns its last-turn messages. | `agent_id`, `wait_seconds` |
 | `autosheet_stop_agent` | Stops an agent that is still running. | `agent_id` |
 | `autosheet_copy_tab_from_one_spreadsheet_to_another` | Copies one sheet within a spreadsheet or to another spreadsheet without starting an agent. | Required: `source_spreadsheet_id`, `destination_spreadsheet_id`; select the sheet with `sheet_id`, `sheet_name`, or `#gid=` in the source URL |
+| `autosheet_get_account` | Reports your Autosheet account: plan, billing status, credits, and included monthly usage. Uses no credits. | None |
 
 Notes on the inputs:
 
@@ -357,7 +358,7 @@ On the Q3 Pipeline sheet, add a "Risk" column. Flag a deal High if its close dat
 
 ### How Autosheet MCP works
 
-The four agent tools follow the lifecycle below. The sheet-copy tool returns its result directly. It does not use an `agent_id`, polling, progress snapshots, follow-ups, or stop.
+The four agent tools follow the lifecycle below. The sheet-copy tool and the account tool return their results directly. They do not use an `agent_id`, polling, progress snapshots, follow-ups, or stop.
 
 Your client passes the instruction, along with the spreadsheet and any sheets you identified, to Autosheet MCP. The spreadsheet agent runs on Autosheet's servers, works through the spreadsheet, and reports back a summary of what it did.
 
@@ -375,7 +376,7 @@ Clients display all of this differently. Tool names, approval prompts, and progr
 
 ### What you can do
 
-Autosheet combines a spreadsheet agent with a direct sheet-copy tool. The agent explores the spreadsheet, plans the work, does it, checks its own results, and corrects its mistakes. The agent can also research on the web when the work needs information the spreadsheet does not have. For work the agent cannot do, see [Autosheet limitations](#autosheet-limitations).
+Autosheet combines a spreadsheet agent with two direct tools: one that copies sheets and another that reports information about your account. The agent explores the spreadsheet, plans the work, does it, checks its own results, and corrects its mistakes. The agent can also research on the web when the work needs information the spreadsheet does not have. For work the agent cannot do, see [Autosheet limitations](#autosheet-limitations).
 
 #### Copying a sheet
 
@@ -384,6 +385,14 @@ Copy one sheet within the same spreadsheet or into another spreadsheet without s
 ```text
 Copy the Q3 Pipeline sheet from this spreadsheet: <spreadsheet-url>
 Copy it into this spreadsheet: <spreadsheet-url>
+```
+
+#### Checking your account
+
+See your plan, billing status, remaining credits, and included monthly usage without starting an agent. Clients that support MCP Apps also show an account card.
+
+```text
+How many Autosheet credits do I have left?
 ```
 
 #### Everyday spreadsheet work
@@ -494,7 +503,7 @@ The spreadsheet agent cannot currently:
 
 - Use existing cell colors as input criteria
 - Scrape specific URLs, although it can search the web
-- Analyze images
+- Analyze images inserted in cells, although bulk processing can analyze images from a column of public image URLs
 - Show its sources for bulk web search
 - Record or run a macro
 - Run Apps Script or other add-ons
@@ -524,6 +533,12 @@ The sheet-copy tool copies sheets, not spreadsheet files. See [Copying a sheet](
 **A sheet-copy call timed out or its result is unclear.** Check the destination spreadsheet before retrying. The copy may have succeeded despite the timeout, and every call appends a new sheet. Retrying a successful call creates a duplicate.
 
 **Every tool call fails with a Google connection error.** Connecting your client succeeds even when your Autosheet API key has no Google account attached, so the problem only shows up on the first tool call. Connect Google in the [Autosheet dashboard](https://dashboard.autosheet.com/), then try again.
+
+**The client says an action is required.** Autosheet found something only you can fix, such as a Google connection that expired, a spreadsheet your Google account cannot open, or an Autosheet API key that was revoked. This is not a failure of the request. Follow the message, and then ask your client to try again.
+
+**Work stops because of credits, a spending limit, or billing.** Ask your client to show your Autosheet account, or open the [Autosheet dashboard](https://dashboard.autosheet.com/). After you fix the problem, ask your client to continue with the same agent. Do not start the task again.
+
+**The file is an Excel file stored in Google Drive.** Autosheet works only on Google Sheets spreadsheets. Open the file in Google Sheets, select **File > Save as Google Sheets**, and use the new spreadsheet's URL.
 
 **The spreadsheet URL or ID is rejected.** Supply either the full Google Sheets URL or the bare ID. In a URL such as `https://docs.google.com/spreadsheets/d/1etZyGGQPami0R9D2W6WlJMWbrd_JvStLDdsteFegnko/edit`, the ID is the part between `/d/` and `/edit`. Links from other Google products, and shortened links, may not contain the ID.
 
@@ -571,7 +586,7 @@ You do not need anything from this repository to use Autosheet MCP. There is no 
 
 The MCP server source is not in this public repository and is not open source.
 
-The repository root is also the `autosheet` plugin package that this repository's Claude Code and Codex marketplaces install, in the portable Agent Plugins 1.0 format. See [docs/plugin.md](docs/plugin.md).
+The repository root is also the `autosheet` plugin package in the portable Agent Plugins 1.0 format, which this repository's Codex marketplace installs. The `claude/` directory holds the generated package for Claude. See [docs/plugin.md](docs/plugin.md).
 
 ## License
 
