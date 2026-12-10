@@ -8,7 +8,7 @@ The agent cannot currently:
 
 - Work directly on Excel or CSV files (.xlsx, .xls, .csv, .tsv). The agent works only on Google Sheets spreadsheets. If the user wants, the file can be converted to Google Sheets, worked on there, and exported back to the original format. Ask the user before doing this, because they may not want a copy in their Google Drive, and Sheets does not convert Excel workbooks with high fidelity in many cases. For an Excel workbook, the user can also use the GPT for Excel add-in to work directly in the workbook.
 - Read the content of a specific URL. The agent can only find information through web search.
-- Analyze images.
+- Analyze images inserted in cells. It can analyze images from public image URLs as part of bulk processing, so ask the user for a column of image URLs instead.
 - Show sources for bulk web enrichment.
 - Record or run macros. If you have computer use, use it for that directly; Autosheet is not needed.
 - Run Apps Script or other add-ons. The agent can write a script, but cannot install or run it. If you have computer use, use it to set up and run the script.
