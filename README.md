@@ -97,19 +97,17 @@ Follow the instructions for your ChatGPT account type:
 
 1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
 
-   If you're in the browser, you can go directly to the [Autosheet plugin's directory listing](https://chatgpt.com/plugins/plugin_asdk_app_6aa196d5c8488191a3de00c74c9534ac), click **Install plugin**, and continue from step 5.
-
 1. In the sidebar, select **Plugins**.
 
 1. Search for `Autosheet`.
 
-1. Click the **+** button for **Autosheet**. In the ChatGPT desktop app, click **Install** instead.
+1. Click the **+** button for **Autosheet**.
 
-   ![Select the Autosheet plugin in ChatGPT](docs/images/chatgpt-plugins-autosheet-select.png)
+   ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-personal-autosheet-connect-1.png)
 
-1. Click **Continue to Autosheet**.
+1. Click **Connect Autosheet**.
 
-   [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
+   ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-personal-autosheet-connect-2.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
@@ -149,31 +147,33 @@ The Autosheet plugin is now available to your workspace members. To connect to A
 
 ##### Connect ChatGPT to Autosheet MCP
 
-- If the Autosheet plugin is not available in your workspace, ask your workspace admin or owner to add it. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace).
+1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
 
-- If the Autosheet plugin is available but not preinstalled in your workspace, follow the instructions in [ChatGPT personal account](#chatgpt-personal-account).
+1. In the sidebar, select **Plugins**.
 
-- If the Autosheet plugin is preinstalled in your workspace:
+1. Search for `Autosheet`.
 
-  1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
+   - If the Autosheet plugin is not available in your workspace, ask your workspace admin or owner to add it. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace).
 
-     If you're in the browser, you can go directly to the [Autosheet plugin's directory listing](https://chatgpt.com/plugins/plugin_asdk_app_6aa196d5c8488191a3de00c74c9534ac), click **Manage**, and continue from step 5.
+   - If the Autosheet plugin is available but not preinstalled in your workspace, click the **+** button for **Autosheet**.
 
-  1. In the sidebar, select **Plugins**.
+     ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-personal-autosheet-connect-1.png)
 
-  1. Under **Installed**, select **Autosheet**.
+   - If the Autosheet plugin is preinstalled in your workspace:
 
-  1. Click **Manage**.
+     1. Click the **⋯** button for **Autosheet** and select **Settings**.
 
-     ![Manage the Autosheet plugin in ChatGPT](docs/images/chatgpt-plugins-autosheet-manage.png)
+        ![Set up the Autosheet plugin in ChatGPT](docs/images/chatgpt-plugins-org-autosheet-settings.png)
 
-  1. Click **Connect**.
+     1. Click **Connect**.
 
-  1. Click **Continue to Autosheet**.
+        ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-org-autosheet-connect-1.png)
 
-     [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
+1. Click **Continue to Autosheet**.
 
-  1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
+   ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-org-autosheet-connect-2.png)
+
+1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
 You can now [use Autosheet](#using-autosheet) in ChatGPT as well as in Codex, including the Codex CLI.
 
@@ -200,8 +200,6 @@ You can now [use Autosheet](#using-autosheet) in ChatGPT as well as in Codex, in
 1. Sign in to ChatGPT.
 
 1. Click **Manage**.
-
-   ![Manage the Autosheet plugin in ChatGPT](docs/images/chatgpt-plugins-autosheet-manage.png)
 
 1. Click **Connect**.
 
