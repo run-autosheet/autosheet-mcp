@@ -195,17 +195,13 @@ You can now [use Autosheet](#using-autosheet) in ChatGPT as well as in Codex, in
 
 1. Select **Install on ChatGPT**. ChatGPT opens in your browser.
 
-   If you have an organization account and Codex does not show **Install on ChatGPT**, Autosheet is not available in your ChatGPT workspace. Select **Uninstall plugin**, and ask your workspace admin or owner to add Autosheet. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace).
+   If you have an organization account and Codex does not show **Install on ChatGPT**, Autosheet is not available in your ChatGPT workspace. Ask your workspace admin or owner to add Autosheet. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace).
 
 1. Sign in to ChatGPT.
 
-1. Click **Manage**.
+1. In the **Apps** section, click **Connect** for **Autosheet**.
 
-1. Click **Connect**.
-
-1. Click **Continue to Autosheet**.
-
-   [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
+1. Click **Connect Autosheet** or **Continue to Autosheet**, depending on your account type.
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
@@ -227,21 +223,17 @@ Follow the instructions for your Claude account type:
 
 1. Open Claude in your browser or in the Claude desktop app.
 
-   If you're in the browser, you can go directly to the [Autosheet connector's directory listing](https://claude.ai/directory/connectors/autosheet) and continue from step 6.
-
-1. In the main sidebar, click your user name and select **Settings**.
-
-1. In the settings sidebar, select **Customize > Connectors**.
+1. In the sidebar, select **Plugins**.
 
 1. Search for `Autosheet`.
 
 1. Select **Autosheet**.
 
-   ![Select the Autosheet connector](docs/images/claude-connectors-autosheet-select.png)
+   ![Select the Autosheet connector](docs/images/claude-connectors-personal-autosheet-select.png)
 
-1. Click **Connect to Claude**.
+1. In the **Connectors** section, click **Connect** for **Autosheet**.
 
-   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-autosheet-connect.png)
+   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-personal-autosheet-connect.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP.
 
@@ -257,27 +249,19 @@ If you're an organization owner:
 
 1. Open Claude in your browser or in the Claude desktop app.
 
-1. In the main sidebar, click your user name and select **Organization settings**.
-
-1. In the settings sidebar, select **Plugins > Connectors**.
-
-1. Click **Add > All available**.
+1. In the sidebar, click **Plugins**.
 
 1. Search for `Autosheet`.
 
-1. Click the **+** button for **Autosheet**.
+1. Select **Autosheet**.
 
-   ![Select the Autosheet connector](docs/images/claude-connectors-autosheet-admin-add.png)
+   ![Select the Autosheet connector](docs/images/claude-connectors-org-admin-autosheet-select.png)
 
-1. Click **Connect for your team**.
+1. In the Admin dropdown, select **Make available to org members**.
 
-   ![Enable the Autosheet connector for your team](docs/images/claude-connectors-autosheet-admin-connect.png)
+   ![Make the Autosheet connector available to your organization members](docs/images/claude-connectors-org-admin-autosheet-make-available.png)
 
-1. (Optional) To modify the tool permission restrictions for your organization:
-
-   1. Select the **Tools** tab.
-
-   1. Check the permission restrictions and adjust them as needed.
+1. Click **Make available** to confirm.
 
 The Autosheet connector is now available to your organization members.
 
@@ -285,23 +269,15 @@ The Autosheet connector is now available to your organization members.
 
 1. Open Claude in your browser or in the Claude desktop app.
 
-   If you're in the browser, you can go directly to the [Autosheet connector's directory listing](https://claude.ai/directory/connectors/autosheet), click **Connect**, and continue from step 5.
+1. In the sidebar, click **Plugins**.
 
-1. In the main sidebar, click your user name and select **Settings**.
+1. Search for `Autosheet`.
 
-1. In the settings sidebar, select **Customize > Connectors**.
+1. Hover over **Autosheet** and click the **+** button.
 
-1. Click **Connect** for **Autosheet**.
-
-   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-autosheet-member-connect.png)
+   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-autosheet-org-member-connect.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP.
-
-1. (Optional) To modify the tool permissions:
-
-   1. In the connectors list, select **Autosheet**.
-
-   1. In the **Tool permissions** section, check the permissions and adjust them as needed.
 
 You can now [use Autosheet](#using-autosheet) in Claude.
 
