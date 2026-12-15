@@ -48,7 +48,7 @@ Bundled skills provide workflow instructions alongside the MCP tools. Skill avai
 | --- | --- | --- |
 | `autosheet_start_agent_google_sheets_spreadsheet` | Starts a new Autosheet agent on a Google Sheets spreadsheet with your instruction. | `prompt`, `spreadsheet_id` |
 | `autosheet_follow_up_agent` | Continues an existing agent conversation with a new instruction. | `prompt`, `agent_id` |
-| `autosheet_get_agent` | Reports whether an agent is available or busy, and returns its last-turn messages. | `agent_id`, `wait_seconds` |
+| `autosheet_get_agent` | Reports whether an agent is available or busy, and returns the result of its latest turn. | `agent_id`, `wait_seconds` |
 | `autosheet_stop_agent` | Stops an agent that is still running. | `agent_id` |
 | `autosheet_copy_tab_from_one_spreadsheet_to_another` | Copies one sheet within a spreadsheet or to another spreadsheet without starting an agent. | Required: `source_spreadsheet_id`, `destination_spreadsheet_id`; select the sheet with `sheet_id`, `sheet_name`, or `#gid=` in the source URL |
 | `autosheet_get_account` | Reports your Autosheet account: plan, billing status, credits, and included monthly usage. Uses no credits. | None |
@@ -57,7 +57,7 @@ Notes on the inputs:
 
 - `spreadsheet_id` accepts either a bare Google Sheets ID or a full spreadsheet URL. A sheet ID in the URL sets the sheet the agent starts on.
 
-- `agent_id` identifies an agent that is already running. Your client takes it from the previous result, so you do not need to handle it yourself.
+- `agent_id` identifies an existing agent. Your client takes it from the previous result, so you do not need to handle it yourself.
 
 - `wait_seconds` is optional and controls how long a status check waits for the agent before answering: 0 to 50 seconds. The default is 25.
 
@@ -65,7 +65,7 @@ Notes on the inputs:
 
 - `source_spreadsheet_id` and `destination_spreadsheet_id` each accept either a bare Google Sheets spreadsheet ID or a full spreadsheet URL.
 
-- Select the sheet to copy with its numeric `sheet_id`, its exact `sheet_name`, or a `#gid=` in the source URL. Do not provide both `sheet_id` and `sheet_name`. An explicit `sheet_name` takes precedence over `#gid=` in the source URL.
+- Select the sheet to copy with its numeric `sheet_id`, its exact `sheet_name`, or a `#gid=` in the source URL. Do not provide both `sheet_id` and `sheet_name`. An explicit `sheet_id` or `sheet_name` takes precedence over `#gid=` in the source URL.
 
 ## Get started
 
@@ -73,7 +73,7 @@ Notes on the inputs:
 
 To use Autosheet MCP you need:
 
-- **An [Autosheet](https://autosheet.com/) account.** You sign in with your Google account. Available usage or credits are required for agent work, but not for the sheet-copy tool. If you do not have an Autosheet account, the sign-in process automatically creates a free-trial account for you. Once the free trial has ended, [upgrade to a paid plan](https://autosheet.com/docs/admin/billing/subscription/manage-your-plan) to continue using the spreadsheet agent.
+- **An [Autosheet](https://autosheet.com/) account.** You sign in with your Google account. Agent work requires remaining usage or credits. The sheet-copy tool and the account tool use neither. If you do not have an Autosheet account, the sign-in process automatically creates a free-trial account for you. Once the free trial has ended, [upgrade to a paid plan](https://autosheet.com/docs/admin/billing/subscription/manage-your-plan) to continue using the spreadsheet agent.
 
 - **Access to the Google Sheets spreadsheets you want Autosheet to work on.** The spreadsheet agent requires edit access. The sheet-copy tool requires read access to the source and edit access to the destination. Autosheet accesses spreadsheets through your Google account.
 
@@ -249,7 +249,7 @@ If you're an organization owner:
 
 1. Open Claude in your browser or in the Claude desktop app.
 
-1. In the sidebar, click **Plugins**.
+1. In the sidebar, select **Plugins**.
 
 1. Search for `Autosheet`.
 
@@ -257,7 +257,7 @@ If you're an organization owner:
 
    ![Select the Autosheet connector](docs/images/claude-connectors-org-admin-autosheet-select.png)
 
-1. In the Admin dropdown, select **Make available to org members**.
+1. In the **Admin** dropdown, select **Make available to org members**.
 
    ![Make the Autosheet connector available to your organization members](docs/images/claude-connectors-org-admin-autosheet-make-available.png)
 
@@ -269,13 +269,13 @@ The Autosheet connector is now available to your organization members.
 
 1. Open Claude in your browser or in the Claude desktop app.
 
-1. In the sidebar, click **Plugins**.
+1. In the sidebar, select **Plugins**.
 
 1. Search for `Autosheet`.
 
 1. Hover over **Autosheet** and click the **+** button.
 
-   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-autosheet-org-member-connect.png)
+   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-org-member-autosheet-connect.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP.
 
@@ -344,7 +344,7 @@ Your client passes the instruction, along with the spreadsheet and any sheets yo
 
 **Stopping.** If the agent is doing the wrong thing, ask your client to stop it. Work already written to the spreadsheet stays there. For more information, see [Important behavior and safe use](#important-behavior-and-safe-use).
 
-Tasks take anywhere from a few seconds to several minutes, and the same instruction may produce different results on different runs. Short tasks finish inside the first call and come straight back. Longer tasks do not hold the call open. The call returns quickly with a progress snapshot, and the agent carries on working on Autosheet's servers. **A snapshot is not a failure.** Your client then polls the status tool until the agent is available and collects the result. The status tool waits a short while for the agent before answering, so polling is cheap. If your client reports work as failed or starts a second agent for the same instruction, that is the client mishandling a snapshot. For more information, see [Troubleshooting](#troubleshooting).
+Tasks take anywhere from a few seconds to several minutes, and the same instruction may produce different results on different runs. Short tasks finish inside the first call and come straight back. Longer tasks do not hold the call open. After about a minute, the call returns with a progress snapshot, and the agent carries on working on Autosheet's servers. **A snapshot is not a failure.** Your client then polls the status tool until the agent is available and collects the result. The status tool waits a short while for the agent before answering, so polling is cheap. If your client reports work as failed or starts a second agent for the same instruction, that is the client mishandling a snapshot. For more information, see [Troubleshooting](#troubleshooting).
 
 Clients display all of this differently. Tool names, approval prompts, and progress reporting vary, so what you see depends on the client you use.
 
@@ -397,7 +397,7 @@ In <spreadsheet-url>, build a summary of revenue by region and quarter with a ch
 Look at the Sales sheet in <spreadsheet-url> and tell me which regions are trending down over the last four quarters, with a short explanation of what's driving it.
 ```
 
-#### Row-by-row bulk processing
+#### Row-by-row bulk processing with AI
 
 Clean, translate, categorize, generate, enrich, score, and more, across thousands of rows. For each column the agent fills, it writes one prompt template and uses a subagent to run the template against every row in parallel. This is AI processing per row, not a formula filled down, so it handles work no formula can do: judgment, writing, research, and classification.
 
@@ -429,9 +429,13 @@ For every company in column A of <spreadsheet-url>, research and fill in the ind
 Score every lead in <spreadsheet-url> from 1 to 5 on fit for a product that sells to mid-market logistics teams, using the industry and headcount columns, and add a one-line reason next to each score.
 ```
 
+```text
+Column B of <spreadsheet-url> has a public image URL for each product photo. Extract the brand shown in each photo into a new column.
+```
+
 #### Web research
 
-The agent searches the web and cites its sources, the same as any chat agent. This is separate from the [bulk row-by-row web search above](#row-by-row-bulk-processing), which works at scale but does not report sources.
+The agent searches the web and cites its sources, the same as any chat agent. This is separate from the [row-by-row bulk web search above](#row-by-row-bulk-processing-with-ai), which works at scale but does not report sources.
 
 ```text
 For each of the five competitors listed in <spreadsheet-url>, find their current entry-level price and add it in a new column, with a source link for each.
@@ -445,7 +449,9 @@ Research current industry benchmarks for SaaS churn and add them to a new Benchm
 
 **Approving tool calls.** MCP clients ask you to approve tool calls before they run. Where that prompt appears, how it is worded, and whether you can pre-approve a tool all vary by client. Tools that can modify a spreadsheet declare themselves as making changes, so clients that act on those declarations will prompt you before running them.
 
-**The agent works directly in your spreadsheet.** It does not work on a copy. Read-only work and bulk row-by-row processing cannot overwrite existing data. Other write operations can add, overwrite, move, or clear content.
+**The agent works directly in your spreadsheet.** It does not work on a copy. Read-only work and row-by-row bulk processing with AI cannot overwrite existing data. Other write operations can add, overwrite, move, or clear content.
+
+**Questions about your data can add a temporary sheet.** When you ask for totals, averages, or counts, the agent calculates them with formulas in a temporary sheet and deletes that sheet afterward. If the agent stops before it is done, for example because you ran out of credits, a sheet whose name starts with `temp_` can remain in your spreadsheet. You can delete it.
 
 **Copying a sheet never overwrites or merges sheets.** The sheet-copy tool always appends a new sheet to the destination spreadsheet, including when the source and destination are the same spreadsheet.
 
@@ -488,7 +494,7 @@ The sheet-copy tool copies sheets, not spreadsheet files. See [Copying a sheet](
 
 ## Troubleshooting
 
-**Sign-in fails, or the client says Autosheet needs authentication.** Run your client's sign-in step rather than retrying the spreadsheet request. In ChatGPT and Claude, sign in again from the plugin's or connector's settings. This also covers Codex and Claude Code when they're connected through ChatGPT or Claude. If sign-in succeeds but the client still reports a problem, start a new session or chat and try again.
+**Sign-in fails, or your client says Autosheet needs authentication.** Run your client's sign-in step rather than retrying the spreadsheet request. In ChatGPT and Claude, sign in again from the plugin's or connector's settings. This also covers Codex and Claude Code when they're connected through ChatGPT or Claude. If sign-in succeeds but your client still reports a problem, start a new session or chat and try again.
 
 **Browser sign-in in a terminal, a remote session, or a headless environment.** In the Codex CLI, connect the Autosheet plugin in ChatGPT on any device, and then select **I've installed it** in the CLI. In the Claude Code CLI, connect the Autosheet connector in Claude on any device, and then start a new CLI session. Signing in from the CLI itself with `/mcp` needs a browser on the machine running the CLI.
 
@@ -508,7 +514,7 @@ The sheet-copy tool copies sheets, not spreadsheet files. See [Copying a sheet](
 
 **Every tool call fails with a Google connection error.** Connecting your client succeeds even when your Autosheet API key has no Google account attached, so the problem only shows up on the first tool call. Connect Google in the [Autosheet dashboard](https://dashboard.autosheet.com/), then try again.
 
-**The client says an action is required.** Autosheet found something only you can fix, such as a Google connection that expired, a spreadsheet your Google account cannot open, or an Autosheet API key that was revoked. This is not a failure of the request. Follow the message, and then ask your client to try again.
+**Your client says an action is required.** Autosheet found something only you can fix, such as a Google connection that expired, a spreadsheet your Google account cannot open, or an Autosheet API key that was revoked. This is not a failure of the request. Follow the message, and then ask your client to try again.
 
 **Work stops because of credits, a spending limit, or billing.** Ask your client to show your Autosheet account, or open the [Autosheet dashboard](https://dashboard.autosheet.com/). After you fix the problem, ask your client to continue with the same agent. Do not start the task again.
 
@@ -524,7 +530,7 @@ The sheet-copy tool copies sheets, not spreadsheet files. See [Copying a sheet](
 
 **Work is taking a long time.** Longer tasks return a progress snapshot rather than holding the call open, and the agent keeps running on Autosheet's servers. This is normal and is not a failure. Ask your client to check the agent's status rather than repeating the instruction — repeating it starts a second agent on the same spreadsheet, and the two will collide.
 
-**The client reported the work as failed, or started over.** Some clients misread a progress snapshot as an error or a timeout. Check the spreadsheet and ask the client for the agent's status before running anything again.
+**Your client reported the work as failed, or started over.** Some clients misread a progress snapshot as an error or a timeout. Check the spreadsheet and ask your client for the agent's status before running anything again.
 
 **The agent did not do what you wanted.** Steer it with a more specific instruction rather than repeating the original one. Ask your client to follow up rather than describing the whole task again — a follow-up keeps the agent's context of what it just did.
 
