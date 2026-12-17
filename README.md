@@ -16,11 +16,7 @@ Depending on your client, you either install Autosheet from the client's directo
 
 - [ChatGPT](#chatgpt)
 
-- [Codex CLI](#codex-cli)
-
 - [Claude](#claude)
-
-- [Claude Code CLI](#claude-code-cli)
 
 - [Other MCP clients](#other-compatible-mcp-clients) that support remote servers over Streamable HTTP with OAuth
 
@@ -177,38 +173,6 @@ The Autosheet plugin is now available to your workspace members. To connect to A
 
 You can now [use Autosheet](#using-autosheet) in ChatGPT as well as in Codex, including the Codex CLI.
 
-### Codex CLI
-
-> **NOTE**
->
-> If you already have [ChatGPT connected to Autosheet MCP](#chatgpt), the Codex CLI is also connected — provided you're signed in to the CLI with the same ChatGPT user account. If not, connecting the CLI also connects ChatGPT and the rest of Codex to Autosheet MCP.
-
-1. Open the Codex CLI in your terminal.
-
-1. Enter `/plugins`. Codex lists all available plugins.
-
-1. Enter `Autosheet` to filter the list.
-
-1. In the list, select **Autosheet**.
-
-1. Select **Install plugin**.
-
-1. Select **Install on ChatGPT**. ChatGPT opens in your browser.
-
-   If you have an organization account and Codex does not show **Install on ChatGPT**, Autosheet is not available in your ChatGPT workspace. Ask your workspace admin or owner to add Autosheet. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace).
-
-1. Sign in to ChatGPT.
-
-1. In the **Apps** section, click **Connect** for **Autosheet**.
-
-1. Click **Connect Autosheet** or **Continue to Autosheet**, depending on your account type.
-
-1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
-
-1. Back in the Codex CLI, select **I've installed it**.
-
-You can now [use Autosheet](#using-autosheet) in the Codex CLI as well as in ChatGPT and the rest of Codex.
-
 ### Claude
 
 Install the [Autosheet connector from the Claude connectors directory](https://claude.ai/directory/connectors/autosheet). Installing the connector makes Autosheet available in Claude and Claude Code.
@@ -281,35 +245,11 @@ The Autosheet connector is now available to your organization members.
 
 You can now [use Autosheet](#using-autosheet) in Claude.
 
-### Claude Code CLI
-
-> **NOTE**
->
-> If you already have [Claude connected to Autosheet MCP](#claude), the Claude Code CLI is also connected — provided you're signed in to the CLI with the same Claude user account.
-
-1. Open your terminal and run the following command:
-
-   ```bash
-   claude mcp add --transport http autosheet https://mcp.autosheet.com/mcp
-   ```
-
-   This adds the server for the current project only. To make the server available in all your projects, add `--scope user` to the command:
-
-   ```bash
-   claude mcp add --transport http autosheet https://mcp.autosheet.com/mcp --scope user
-   ```
-
-1. Start a new Claude Code CLI session.
-
-1. Run `/mcp`, select `autosheet`, and select `Authenticate`. Follow the on-screen instructions to authenticate to Autosheet MCP.
-
-You can now [use Autosheet](#using-autosheet) in the Claude Code CLI.
-
 ### Other compatible MCP clients
 
 Any MCP client that supports remote servers over Streamable HTTP with OAuth can connect to Autosheet MCP. Point it at `https://mcp.autosheet.com/mcp` and complete the browser sign-in when the client prompts you.
 
-Clients other than the ones above have not been tested with Autosheet MCP. Configuration keys, transport names, sign-in commands, and tool permission settings differ between clients, so follow your client's own documentation for the setup steps.
+Configuration keys, transport names, sign-in commands, and tool permission settings differ between clients, so follow your client's own documentation for the setup steps.
 
 ## Using Autosheet
 
@@ -422,7 +362,7 @@ For every product in <spreadsheet-url>, work out the material, country of origin
 ```
 
 ```text
-For every company in column A of <spreadsheet-url>, research and fill in the industry, employee count, and headquarters country.
+For every company in column A of <spreadsheet-url>, research and fill in the industry, employee count, and headquarters country. Add the sources for each company in a new column.
 ```
 
 ```text
@@ -433,9 +373,13 @@ Score every lead in <spreadsheet-url> from 1 to 5 on fit for a product that sell
 Column B of <spreadsheet-url> has a public image URL for each product photo. Extract the brand shown in each photo into a new column.
 ```
 
+```text
+Column A of <spreadsheet-url> has a web page URL for each competitor. Fetch the content of each page into a new column, and then summarize each page in one sentence in another column.
+```
+
 #### Web research
 
-The agent searches the web and cites its sources, the same as any chat agent. This is separate from the [row-by-row bulk web search above](#row-by-row-bulk-processing-with-ai), which works at scale but does not report sources.
+The agent searches the web and cites its sources, the same as any chat agent. This is separate from the [row-by-row bulk web search above](#row-by-row-bulk-processing-with-ai), which works at scale and writes its sources to a column when you ask for them.
 
 ```text
 For each of the five competitors listed in <spreadsheet-url>, find their current entry-level price and add it in a new column, with a source link for each.
@@ -461,20 +405,6 @@ Research current industry benchmarks for SaaS churn and add them to a new Benchm
 
 **Recovering earlier content.** You can review or restore earlier versions of a spreadsheet using Google Sheets version history. Restoring an earlier version also reverts other changes made to the spreadsheet since that version, including changes made by other people. For more information, see [Find what's changed in a file](https://support.google.com/docs/answer/190843) (Google Docs Editors Help).
 
-## Platforms and compatibility
-
-| Client | Tested | Restrictions to know |
-| --- | --- | --- |
-| ChatGPT | Yes | Organization accounts: An admin or owner must first make the Autosheet plugin available. |
-| Codex CLI | Yes | Organization accounts: An admin or owner must first make the Autosheet plugin available. |
-| Claude | Yes | Organization accounts: An owner must first make the Autosheet connector available. |
-| Claude Code CLI | Yes | None |
-| Other MCP clients | No | Untested. Follow your client's own documentation. |
-
-Every client needs Streamable HTTP support and OAuth to connect.
-
-**Tested** means the setup steps in this document have been run on that client and the spreadsheet agent has been confirmed working end to end. **No** means untested rather than incompatible: Any client that supports Streamable HTTP with OAuth should be able to connect, but you will need to work out the setup details from your client's own documentation.
-
 ## Autosheet limitations
 
 Autosheet works with existing Google Sheets spreadsheets only. It does not work with local `.xlsx`, `.xls`, `.csv`, or `.tsv` files.
@@ -482,9 +412,8 @@ Autosheet works with existing Google Sheets spreadsheets only. It does not work 
 The spreadsheet agent cannot currently:
 
 - Use existing cell colors as input criteria
-- Scrape specific URLs, although it can search the web
+- Read a web page from a URL in your request, although bulk processing can fetch web pages from a column of URLs
 - Analyze images inserted in cells, although bulk processing can analyze images from a column of public image URLs
-- Show its sources for bulk web search
 - Record or run a macro
 - Run Apps Script or other add-ons
 - Export, download, convert, or copy spreadsheet files
@@ -495,10 +424,6 @@ The sheet-copy tool copies sheets, not spreadsheet files. See [Copying a sheet](
 ## Troubleshooting
 
 **Sign-in fails, or your client says Autosheet needs authentication.** Run your client's sign-in step rather than retrying the spreadsheet request. In ChatGPT and Claude, sign in again from the plugin's or connector's settings. This also covers Codex and Claude Code when they're connected through ChatGPT or Claude. If sign-in succeeds but your client still reports a problem, start a new session or chat and try again.
-
-**Browser sign-in in a terminal, a remote session, or a headless environment.** In the Codex CLI, connect the Autosheet plugin in ChatGPT on any device, and then select **I've installed it** in the CLI. In the Claude Code CLI, connect the Autosheet connector in Claude on any device, and then start a new CLI session. Signing in from the CLI itself with `/mcp` needs a browser on the machine running the CLI.
-
-**The Codex CLI shows Autosheet as installed, but every request fails because Autosheet MCP is not connected.** The plugin was installed in the CLI without a ChatGPT connection. This happens when Autosheet is not available in your ChatGPT workspace. Uninstall the plugin in `/plugins`, ask your workspace admin or owner to [add Autosheet to your workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace), and then [install it again](#codex-cli).
 
 **Claude cannot reach the server, but your network can.** Remote connectors are brokered from Anthropic's servers, not from your machine. This is true in Claude Desktop and in Cowork as well. A firewall rule or VPN on your own machine is therefore not the cause, and allowing the address locally will not change the result.
 
