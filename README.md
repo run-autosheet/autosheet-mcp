@@ -16,11 +16,7 @@ Depending on your client, you either install Autosheet from the client's directo
 
 - [ChatGPT](#chatgpt)
 
-- [Codex CLI](#codex-cli)
-
 - [Claude](#claude)
-
-- [Claude Code CLI](#claude-code-cli)
 
 - [Other MCP clients](#other-compatible-mcp-clients) that support remote servers over Streamable HTTP with OAuth
 
@@ -48,15 +44,16 @@ Bundled skills provide workflow instructions alongside the MCP tools. Skill avai
 | --- | --- | --- |
 | `autosheet_start_agent_google_sheets_spreadsheet` | Starts a new Autosheet agent on a Google Sheets spreadsheet with your instruction. | `prompt`, `spreadsheet_id` |
 | `autosheet_follow_up_agent` | Continues an existing agent conversation with a new instruction. | `prompt`, `agent_id` |
-| `autosheet_get_agent` | Reports whether an agent is available or busy, and returns its last-turn messages. | `agent_id`, `wait_seconds` |
+| `autosheet_get_agent` | Reports whether an agent is available or busy, and returns the result of its latest turn. | `agent_id`, `wait_seconds` |
 | `autosheet_stop_agent` | Stops an agent that is still running. | `agent_id` |
 | `autosheet_copy_tab_from_one_spreadsheet_to_another` | Copies one sheet within a spreadsheet or to another spreadsheet without starting an agent. | Required: `source_spreadsheet_id`, `destination_spreadsheet_id`; select the sheet with `sheet_id`, `sheet_name`, or `#gid=` in the source URL |
+| `autosheet_get_account` | Reports your Autosheet account: plan, billing status, credits, and included monthly usage. Uses no credits. | None |
 
 Notes on the inputs:
 
 - `spreadsheet_id` accepts either a bare Google Sheets ID or a full spreadsheet URL. A sheet ID in the URL sets the sheet the agent starts on.
 
-- `agent_id` identifies an agent that is already running. Your client takes it from the previous result, so you do not need to handle it yourself.
+- `agent_id` identifies an existing agent. Your client takes it from the previous result, so you do not need to handle it yourself.
 
 - `wait_seconds` is optional and controls how long a status check waits for the agent before answering: 0 to 50 seconds. The default is 25.
 
@@ -64,7 +61,7 @@ Notes on the inputs:
 
 - `source_spreadsheet_id` and `destination_spreadsheet_id` each accept either a bare Google Sheets spreadsheet ID or a full spreadsheet URL.
 
-- Select the sheet to copy with its numeric `sheet_id`, its exact `sheet_name`, or a `#gid=` in the source URL. Do not provide both `sheet_id` and `sheet_name`. An explicit `sheet_name` takes precedence over `#gid=` in the source URL.
+- Select the sheet to copy with its numeric `sheet_id`, its exact `sheet_name`, or a `#gid=` in the source URL. Do not provide both `sheet_id` and `sheet_name`. An explicit `sheet_id` or `sheet_name` takes precedence over `#gid=` in the source URL.
 
 ## Get started
 
@@ -72,7 +69,7 @@ Notes on the inputs:
 
 To use Autosheet MCP you need:
 
-- **An [Autosheet](https://autosheet.com/) account.** You sign in with your Google account. Available usage or credits are required for agent work, but not for the sheet-copy tool. If you do not have an Autosheet account, the sign-in process automatically creates a free-trial account for you. Once the free trial has ended, [upgrade to a paid plan](https://autosheet.com/docs/admin/billing/subscription/manage-your-plan) to continue using the spreadsheet agent.
+- **An [Autosheet](https://autosheet.com/) account.** You sign in with your Google account. Agent work requires remaining usage or credits. The sheet-copy tool and the account tool use neither. If you do not have an Autosheet account, the sign-in process automatically creates a free-trial account for you. Once the free trial has ended, [upgrade to a paid plan](https://autosheet.com/docs/admin/billing/subscription/manage-your-plan) to continue using the spreadsheet agent.
 
 - **Access to the Google Sheets spreadsheets you want Autosheet to work on.** The spreadsheet agent requires edit access. The sheet-copy tool requires read access to the source and edit access to the destination. Autosheet accesses spreadsheets through your Google account.
 
@@ -96,19 +93,17 @@ Follow the instructions for your ChatGPT account type:
 
 1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
 
-   If you're in the browser, you can go directly to the [Autosheet plugin's directory listing](https://chatgpt.com/plugins/plugin_asdk_app_6aa196d5c8488191a3de00c74c9534ac), click **Install plugin**, and continue from step 5.
-
 1. In the sidebar, select **Plugins**.
 
 1. Search for `Autosheet`.
 
-1. Click the **+** button for **Autosheet**. In the ChatGPT desktop app, click **Install** instead.
+1. Click the **+** button for **Autosheet**.
 
-   ![Select the Autosheet plugin in ChatGPT](docs/images/chatgpt-plugins-autosheet-select.png)
+   ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-personal-autosheet-connect-1.png)
 
-1. Click **Continue to Autosheet**.
+1. Click **Connect Autosheet**.
 
-   [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
+   ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-personal-autosheet-connect-2.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
@@ -148,71 +143,35 @@ The Autosheet plugin is now available to your workspace members. To connect to A
 
 ##### Connect ChatGPT to Autosheet MCP
 
-- If the Autosheet plugin is not available in your workspace, ask your workspace admin or owner to add it. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace).
+1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
 
-- If the Autosheet plugin is available but not preinstalled in your workspace, follow the instructions in [ChatGPT personal account](#chatgpt-personal-account).
+1. In the sidebar, select **Plugins**.
 
-- If the Autosheet plugin is preinstalled in your workspace:
+1. Search for `Autosheet`.
 
-  1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
+   - If the Autosheet plugin is not available in your workspace, ask your workspace admin or owner to add it. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace).
 
-     If you're in the browser, you can go directly to the [Autosheet plugin's directory listing](https://chatgpt.com/plugins/plugin_asdk_app_6aa196d5c8488191a3de00c74c9534ac), click **Manage**, and continue from step 5.
+   - If the Autosheet plugin is available but not preinstalled in your workspace, click the **+** button for **Autosheet**.
 
-  1. In the sidebar, select **Plugins**.
+     ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-personal-autosheet-connect-1.png)
 
-  1. Under **Installed**, select **Autosheet**.
+   - If the Autosheet plugin is preinstalled in your workspace:
 
-  1. Click **Manage**.
+     1. Click the **⋯** button for **Autosheet** and select **Settings**.
 
-     ![Manage the Autosheet plugin in ChatGPT](docs/images/chatgpt-plugins-autosheet-manage.png)
+        ![Set up the Autosheet plugin in ChatGPT](docs/images/chatgpt-plugins-org-autosheet-settings.png)
 
-  1. Click **Connect**.
+     1. Click **Connect**.
 
-  1. Click **Continue to Autosheet**.
-
-     [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
-
-  1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
-
-You can now [use Autosheet](#using-autosheet) in ChatGPT as well as in Codex, including the Codex CLI.
-
-### Codex CLI
-
-> **NOTE**
->
-> If you already have [ChatGPT connected to Autosheet MCP](#chatgpt), the Codex CLI is also connected — provided you're signed in to the CLI with the same ChatGPT user account. If not, connecting the CLI also connects ChatGPT and the rest of Codex to Autosheet MCP.
-
-1. Open the Codex CLI in your terminal.
-
-1. Enter `/plugins`. Codex lists all available plugins.
-
-1. Enter `Autosheet` to filter the list.
-
-1. In the list, select **Autosheet**.
-
-1. Select **Install plugin**.
-
-1. Select **Install on ChatGPT**. ChatGPT opens in your browser.
-
-   If you have an organization account and Codex does not show **Install on ChatGPT**, Autosheet is not available in your ChatGPT workspace. Select **Uninstall plugin**, and ask your workspace admin or owner to add Autosheet. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace).
-
-1. Sign in to ChatGPT.
-
-1. Click **Manage**.
-
-   ![Manage the Autosheet plugin in ChatGPT](docs/images/chatgpt-plugins-autosheet-manage.png)
-
-1. Click **Connect**.
+        ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-org-autosheet-connect-1.png)
 
 1. Click **Continue to Autosheet**.
 
-   [View the ChatGPT connection dialog](https://github.com/run-autosheet/autosheet-mcp/blob/v1.2.4/docs/images/chatgpt-plugins-autosheet-connect.png)
+   ![Connect to Autosheet MCP](docs/images/chatgpt-plugins-org-autosheet-connect-2.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
-1. Back in the Codex CLI, select **I've installed it**.
-
-You can now [use Autosheet](#using-autosheet) in the Codex CLI as well as in ChatGPT and the rest of Codex.
+You can now [use Autosheet](#using-autosheet) in ChatGPT as well as in Codex, including the Codex CLI.
 
 ### Claude
 
@@ -228,21 +187,17 @@ Follow the instructions for your Claude account type:
 
 1. Open Claude in your browser or in the Claude desktop app.
 
-   If you're in the browser, you can go directly to the [Autosheet connector's directory listing](https://claude.ai/directory/connectors/autosheet) and continue from step 6.
-
-1. In the main sidebar, click your user name and select **Settings**.
-
-1. In the settings sidebar, select **Customize > Connectors**.
+1. In the sidebar, select **Plugins**.
 
 1. Search for `Autosheet`.
 
 1. Select **Autosheet**.
 
-   ![Select the Autosheet connector](docs/images/claude-connectors-autosheet-select.png)
+   ![Select the Autosheet connector](docs/images/claude-connectors-personal-autosheet-select.png)
 
-1. Click **Connect to Claude**.
+1. In the **Connectors** section, click **Connect** for **Autosheet**.
 
-   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-autosheet-connect.png)
+   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-personal-autosheet-connect.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP.
 
@@ -258,27 +213,19 @@ If you're an organization owner:
 
 1. Open Claude in your browser or in the Claude desktop app.
 
-1. In the main sidebar, click your user name and select **Organization settings**.
-
-1. In the settings sidebar, select **Plugins > Connectors**.
-
-1. Click **Add > All available**.
+1. In the sidebar, select **Plugins**.
 
 1. Search for `Autosheet`.
 
-1. Click the **+** button for **Autosheet**.
+1. Select **Autosheet**.
 
-   ![Select the Autosheet connector](docs/images/claude-connectors-autosheet-admin-add.png)
+   ![Select the Autosheet connector](docs/images/claude-connectors-org-admin-autosheet-select.png)
 
-1. Click **Connect for your team**.
+1. In the **Admin** dropdown, select **Make available to org members**.
 
-   ![Enable the Autosheet connector for your team](docs/images/claude-connectors-autosheet-admin-connect.png)
+   ![Make the Autosheet connector available to your organization members](docs/images/claude-connectors-org-admin-autosheet-make-available.png)
 
-1. (Optional) To modify the tool permission restrictions for your organization:
-
-   1. Select the **Tools** tab.
-
-   1. Check the permission restrictions and adjust them as needed.
+1. Click **Make available** to confirm.
 
 The Autosheet connector is now available to your organization members.
 
@@ -286,55 +233,23 @@ The Autosheet connector is now available to your organization members.
 
 1. Open Claude in your browser or in the Claude desktop app.
 
-   If you're in the browser, you can go directly to the [Autosheet connector's directory listing](https://claude.ai/directory/connectors/autosheet), click **Connect**, and continue from step 5.
+1. In the sidebar, select **Plugins**.
 
-1. In the main sidebar, click your user name and select **Settings**.
+1. Search for `Autosheet`.
 
-1. In the settings sidebar, select **Customize > Connectors**.
+1. Hover over **Autosheet** and click the **+** button.
 
-1. Click **Connect** for **Autosheet**.
-
-   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-autosheet-member-connect.png)
+   ![Connect Claude to Autosheet MCP](docs/images/claude-connectors-org-member-autosheet-connect.png)
 
 1. Follow the on-screen instructions to authenticate to Autosheet MCP.
 
-1. (Optional) To modify the tool permissions:
-
-   1. In the connectors list, select **Autosheet**.
-
-   1. In the **Tool permissions** section, check the permissions and adjust them as needed.
-
 You can now [use Autosheet](#using-autosheet) in Claude.
-
-### Claude Code CLI
-
-> **NOTE**
->
-> If you already have [Claude connected to Autosheet MCP](#claude), the Claude Code CLI is also connected — provided you're signed in to the CLI with the same Claude user account.
-
-1. Open your terminal and run the following command:
-
-   ```bash
-   claude mcp add --transport http autosheet https://mcp.autosheet.com/mcp
-   ```
-
-   This adds the server for the current project only. To make the server available in all your projects, add `--scope user` to the command:
-
-   ```bash
-   claude mcp add --transport http autosheet https://mcp.autosheet.com/mcp --scope user
-   ```
-
-1. Start a new Claude Code CLI session.
-
-1. Run `/mcp`, select `autosheet`, and select `Authenticate`. Follow the on-screen instructions to authenticate to Autosheet MCP.
-
-You can now [use Autosheet](#using-autosheet) in the Claude Code CLI.
 
 ### Other compatible MCP clients
 
 Any MCP client that supports remote servers over Streamable HTTP with OAuth can connect to Autosheet MCP. Point it at `https://mcp.autosheet.com/mcp` and complete the browser sign-in when the client prompts you.
 
-Clients other than the ones above have not been tested with Autosheet MCP. Configuration keys, transport names, sign-in commands, and tool permission settings differ between clients, so follow your client's own documentation for the setup steps.
+Configuration keys, transport names, sign-in commands, and tool permission settings differ between clients, so follow your client's own documentation for the setup steps.
 
 ## Using Autosheet
 
@@ -357,7 +272,7 @@ On the Q3 Pipeline sheet, add a "Risk" column. Flag a deal High if its close dat
 
 ### How Autosheet MCP works
 
-The four agent tools follow the lifecycle below. The sheet-copy tool returns its result directly. It does not use an `agent_id`, polling, progress snapshots, follow-ups, or stop.
+The four agent tools follow the lifecycle below. The sheet-copy tool and the account tool return their results directly. They do not use an `agent_id`, polling, progress snapshots, follow-ups, or stop.
 
 Your client passes the instruction, along with the spreadsheet and any sheets you identified, to Autosheet MCP. The spreadsheet agent runs on Autosheet's servers, works through the spreadsheet, and reports back a summary of what it did.
 
@@ -369,13 +284,13 @@ Your client passes the instruction, along with the spreadsheet and any sheets yo
 
 **Stopping.** If the agent is doing the wrong thing, ask your client to stop it. Work already written to the spreadsheet stays there. For more information, see [Important behavior and safe use](#important-behavior-and-safe-use).
 
-Tasks take anywhere from a few seconds to several minutes, and the same instruction may produce different results on different runs. Short tasks finish inside the first call and come straight back. Longer tasks do not hold the call open. The call returns quickly with a progress snapshot, and the agent carries on working on Autosheet's servers. **A snapshot is not a failure.** Your client then polls the status tool until the agent is available and collects the result. The status tool waits a short while for the agent before answering, so polling is cheap. If your client reports work as failed or starts a second agent for the same instruction, that is the client mishandling a snapshot. For more information, see [Troubleshooting](#troubleshooting).
+Tasks take anywhere from a few seconds to several minutes, and the same instruction may produce different results on different runs. Short tasks finish inside the first call and come straight back. Longer tasks do not hold the call open. After about a minute, the call returns with a progress snapshot, and the agent carries on working on Autosheet's servers. **A snapshot is not a failure.** Your client then polls the status tool until the agent is available and collects the result. The status tool waits a short while for the agent before answering, so polling is cheap. If your client reports work as failed or starts a second agent for the same instruction, that is the client mishandling a snapshot. For more information, see [Troubleshooting](#troubleshooting).
 
 Clients display all of this differently. Tool names, approval prompts, and progress reporting vary, so what you see depends on the client you use.
 
 ### What you can do
 
-Autosheet combines a spreadsheet agent with a direct sheet-copy tool. The agent explores the spreadsheet, plans the work, does it, checks its own results, and corrects its mistakes. The agent can also research on the web when the work needs information the spreadsheet does not have. For work the agent cannot do, see [Autosheet limitations](#autosheet-limitations).
+Autosheet combines a spreadsheet agent with two direct tools: one that copies sheets and another that reports information about your account. The agent explores the spreadsheet, plans the work, does it, checks its own results, and corrects its mistakes. The agent can also research on the web when the work needs information the spreadsheet does not have. For work the agent cannot do, see [Autosheet limitations](#autosheet-limitations).
 
 #### Copying a sheet
 
@@ -384,6 +299,14 @@ Copy one sheet within the same spreadsheet or into another spreadsheet without s
 ```text
 Copy the Q3 Pipeline sheet from this spreadsheet: <spreadsheet-url>
 Copy it into this spreadsheet: <spreadsheet-url>
+```
+
+#### Checking your account
+
+See your plan, billing status, remaining credits, and included monthly usage without starting an agent. Clients that support MCP Apps also show an account card.
+
+```text
+How many Autosheet credits do I have left?
 ```
 
 #### Everyday spreadsheet work
@@ -414,7 +337,7 @@ In <spreadsheet-url>, build a summary of revenue by region and quarter with a ch
 Look at the Sales sheet in <spreadsheet-url> and tell me which regions are trending down over the last four quarters, with a short explanation of what's driving it.
 ```
 
-#### Row-by-row bulk processing
+#### Row-by-row bulk processing with AI
 
 Clean, translate, categorize, generate, enrich, score, and more, across thousands of rows. For each column the agent fills, it writes one prompt template and uses a subagent to run the template against every row in parallel. This is AI processing per row, not a formula filled down, so it handles work no formula can do: judgment, writing, research, and classification.
 
@@ -439,16 +362,24 @@ For every product in <spreadsheet-url>, work out the material, country of origin
 ```
 
 ```text
-For every company in column A of <spreadsheet-url>, research and fill in the industry, employee count, and headquarters country.
+For every company in column A of <spreadsheet-url>, research and fill in the industry, employee count, and headquarters country. Add the sources for each company in a new column.
 ```
 
 ```text
 Score every lead in <spreadsheet-url> from 1 to 5 on fit for a product that sells to mid-market logistics teams, using the industry and headcount columns, and add a one-line reason next to each score.
 ```
 
+```text
+Column B of <spreadsheet-url> has a public image URL for each product photo. Extract the brand shown in each photo into a new column.
+```
+
+```text
+Column A of <spreadsheet-url> has a web page URL for each competitor. Fetch the content of each page into a new column, and then summarize each page in one sentence in another column.
+```
+
 #### Web research
 
-The agent searches the web and cites its sources, the same as any chat agent. This is separate from the [bulk row-by-row web search above](#row-by-row-bulk-processing), which works at scale but does not report sources.
+The agent searches the web and cites its sources, the same as any chat agent. This is separate from the [row-by-row bulk web search above](#row-by-row-bulk-processing-with-ai), which works at scale and writes its sources to a column when you ask for them.
 
 ```text
 For each of the five competitors listed in <spreadsheet-url>, find their current entry-level price and add it in a new column, with a source link for each.
@@ -462,7 +393,9 @@ Research current industry benchmarks for SaaS churn and add them to a new Benchm
 
 **Approving tool calls.** MCP clients ask you to approve tool calls before they run. Where that prompt appears, how it is worded, and whether you can pre-approve a tool all vary by client. Tools that can modify a spreadsheet declare themselves as making changes, so clients that act on those declarations will prompt you before running them.
 
-**The agent works directly in your spreadsheet.** It does not work on a copy. Read-only work and bulk row-by-row processing cannot overwrite existing data. Other write operations can add, overwrite, move, or clear content.
+**The agent works directly in your spreadsheet.** It does not work on a copy. Read-only work and row-by-row bulk processing with AI cannot overwrite existing data. Other write operations can add, overwrite, move, or clear content.
+
+**Questions about your data can add a temporary sheet.** When you ask for totals, averages, or counts, the agent calculates them with formulas in a temporary sheet and deletes that sheet afterward. If the agent stops before it is done, for example because you ran out of credits, a sheet whose name starts with `temp_` can remain in your spreadsheet. You can delete it.
 
 **Copying a sheet never overwrites or merges sheets.** The sheet-copy tool always appends a new sheet to the destination spreadsheet, including when the source and destination are the same spreadsheet.
 
@@ -472,20 +405,6 @@ Research current industry benchmarks for SaaS churn and add them to a new Benchm
 
 **Recovering earlier content.** You can review or restore earlier versions of a spreadsheet using Google Sheets version history. Restoring an earlier version also reverts other changes made to the spreadsheet since that version, including changes made by other people. For more information, see [Find what's changed in a file](https://support.google.com/docs/answer/190843) (Google Docs Editors Help).
 
-## Platforms and compatibility
-
-| Client | Tested | Restrictions to know |
-| --- | --- | --- |
-| ChatGPT | Yes | Organization accounts: An admin or owner must first make the Autosheet plugin available. |
-| Codex CLI | Yes | Organization accounts: An admin or owner must first make the Autosheet plugin available. |
-| Claude | Yes | Organization accounts: An owner must first make the Autosheet connector available. |
-| Claude Code CLI | Yes | None |
-| Other MCP clients | No | Untested. Follow your client's own documentation. |
-
-Every client needs Streamable HTTP support and OAuth to connect.
-
-**Tested** means the setup steps in this document have been run on that client and the spreadsheet agent has been confirmed working end to end. **No** means untested rather than incompatible: Any client that supports Streamable HTTP with OAuth should be able to connect, but you will need to work out the setup details from your client's own documentation.
-
 ## Autosheet limitations
 
 Autosheet works with existing Google Sheets spreadsheets only. It does not work with local `.xlsx`, `.xls`, `.csv`, or `.tsv` files.
@@ -493,9 +412,8 @@ Autosheet works with existing Google Sheets spreadsheets only. It does not work 
 The spreadsheet agent cannot currently:
 
 - Use existing cell colors as input criteria
-- Scrape specific URLs, although it can search the web
-- Analyze images
-- Show its sources for bulk web search
+- Read a web page from a URL in your request, although bulk processing can fetch web pages from a column of URLs
+- Analyze images inserted in cells, although bulk processing can analyze images from a column of public image URLs
 - Record or run a macro
 - Run Apps Script or other add-ons
 - Export, download, convert, or copy spreadsheet files
@@ -505,11 +423,7 @@ The sheet-copy tool copies sheets, not spreadsheet files. See [Copying a sheet](
 
 ## Troubleshooting
 
-**Sign-in fails, or the client says Autosheet needs authentication.** Run your client's sign-in step rather than retrying the spreadsheet request. In ChatGPT and Claude, sign in again from the plugin's or connector's settings. This also covers Codex and Claude Code when they're connected through ChatGPT or Claude. If sign-in succeeds but the client still reports a problem, start a new session or chat and try again.
-
-**Browser sign-in in a terminal, a remote session, or a headless environment.** In the Codex CLI, connect the Autosheet plugin in ChatGPT on any device, and then select **I've installed it** in the CLI. In the Claude Code CLI, connect the Autosheet connector in Claude on any device, and then start a new CLI session. Signing in from the CLI itself with `/mcp` needs a browser on the machine running the CLI.
-
-**The Codex CLI shows Autosheet as installed, but every request fails because Autosheet MCP is not connected.** The plugin was installed in the CLI without a ChatGPT connection. This happens when Autosheet is not available in your ChatGPT workspace. Uninstall the plugin in `/plugins`, ask your workspace admin or owner to [add Autosheet to your workspace](#add-the-autosheet-plugin-to-your-chatgpt-workspace), and then [install it again](#codex-cli).
+**Sign-in fails, or your client says Autosheet needs authentication.** Run your client's sign-in step rather than retrying the spreadsheet request. In ChatGPT and Claude, sign in again from the plugin's or connector's settings. This also covers Codex and Claude Code when they're connected through ChatGPT or Claude. If sign-in succeeds but your client still reports a problem, start a new session or chat and try again.
 
 **Claude cannot reach the server, but your network can.** Remote connectors are brokered from Anthropic's servers, not from your machine. This is true in Claude Desktop and in Cowork as well. A firewall rule or VPN on your own machine is therefore not the cause, and allowing the address locally will not change the result.
 
@@ -525,6 +439,12 @@ The sheet-copy tool copies sheets, not spreadsheet files. See [Copying a sheet](
 
 **Every tool call fails with a Google connection error.** Connecting your client succeeds even when your Autosheet API key has no Google account attached, so the problem only shows up on the first tool call. Connect Google in the [Autosheet dashboard](https://dashboard.autosheet.com/), then try again.
 
+**Your client says an action is required.** Autosheet found something only you can fix, such as a Google connection that expired, a spreadsheet your Google account cannot open, or an Autosheet API key that was revoked. This is not a failure of the request. Follow the message, and then ask your client to try again.
+
+**Work stops because of credits, a spending limit, or billing.** Ask your client to show your Autosheet account, or open the [Autosheet dashboard](https://dashboard.autosheet.com/). After you fix the problem, ask your client to continue with the same agent. Do not start the task again.
+
+**The file is an Excel file stored in Google Drive.** Autosheet works only on Google Sheets spreadsheets. Open the file in Google Sheets, select **File > Save as Google Sheets**, and use the new spreadsheet's URL.
+
 **The spreadsheet URL or ID is rejected.** Supply either the full Google Sheets URL or the bare ID. In a URL such as `https://docs.google.com/spreadsheets/d/1etZyGGQPami0R9D2W6WlJMWbrd_JvStLDdsteFegnko/edit`, the ID is the part between `/d/` and `/edit`. Links from other Google products, and shortened links, may not contain the ID.
 
 **The agent worked on the wrong sheet.** Name the sheet in your instruction — that takes precedence over everything else. Otherwise the agent starts on the sheet identified by the sheet ID in the URL you supplied, or on the first sheet if you supplied a bare spreadsheet ID or a URL without one. Copying the URL while the sheet you want is open is the simplest way to get this right.
@@ -535,7 +455,7 @@ The sheet-copy tool copies sheets, not spreadsheet files. See [Copying a sheet](
 
 **Work is taking a long time.** Longer tasks return a progress snapshot rather than holding the call open, and the agent keeps running on Autosheet's servers. This is normal and is not a failure. Ask your client to check the agent's status rather than repeating the instruction — repeating it starts a second agent on the same spreadsheet, and the two will collide.
 
-**The client reported the work as failed, or started over.** Some clients misread a progress snapshot as an error or a timeout. Check the spreadsheet and ask the client for the agent's status before running anything again.
+**Your client reported the work as failed, or started over.** Some clients misread a progress snapshot as an error or a timeout. Check the spreadsheet and ask your client for the agent's status before running anything again.
 
 **The agent did not do what you wanted.** Steer it with a more specific instruction rather than repeating the original one. Ask your client to follow up rather than describing the whole task again — a follow-up keeps the agent's context of what it just did.
 
@@ -571,7 +491,7 @@ You do not need anything from this repository to use Autosheet MCP. There is no 
 
 The MCP server source is not in this public repository and is not open source.
 
-The repository root is also the `autosheet` plugin package that this repository's Claude Code and Codex marketplaces install, in the portable Agent Plugins 1.0 format. See [docs/plugin.md](docs/plugin.md).
+The repository root is also the `autosheet` plugin package in the portable Agent Plugins 1.0 format, which this repository's Codex marketplace installs. The `claude/` directory holds the generated package for Claude. See [docs/plugin.md](docs/plugin.md).
 
 ## License
 
