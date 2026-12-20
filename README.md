@@ -1,10 +1,8 @@
-<!-- autosheet-intro:start -->
 # Autosheet
 
 [Autosheet](https://autosheet.com/) is a spreadsheet agent for Google Sheets, the same agent that powers [GPT for Sheets](https://autosheet.com/docs/gpt-for-sheets). Give your AI assistant a prompt and a Google Sheets URL, and the agent works directly in the spreadsheet: it writes and fixes formulas, builds charts and pivot tables, cleans up and restructures data, researches on the web, and processes rows in bulk with AI at up to 1,000 rows per minute.
 
-This repository holds the Autosheet plugin for Claude, Claude Code, ChatGPT, and Codex, which bundles a Google Sheets skill and connects to Autosheet MCP, the hosted remote MCP server. Any compatible MCP client can also connect to the server directly.
-<!-- autosheet-intro:end -->
+Your AI assistant connects to the agent through Autosheet MCP, a hosted remote MCP server. This repository documents Autosheet MCP and holds the Autosheet plugin for ChatGPT and Codex, which bundles a Google Sheets skill with the connection to the server.
 
 The server is hosted at:
 
@@ -515,7 +513,7 @@ You do not need anything from this repository to use Autosheet MCP. There is no 
 
 The MCP server source is not in this public repository and is not open source.
 
-The repository root is also the `autosheet` plugin package in the portable Agent Plugins 1.0 format, which this repository's Codex marketplace installs. The `claude/` directory holds the generated package for Claude. See [docs/plugin.md](docs/plugin.md).
+The repository root is also the `autosheet` plugin package in the portable Agent Plugins 1.0 format, which this repository's Codex marketplace installs. See [docs/plugin.md](docs/plugin.md).
 
 ## License
 
