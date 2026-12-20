@@ -175,13 +175,15 @@ You can now [use Autosheet](#using-autosheet) in ChatGPT as well as in Codex, in
 
 ### Claude
 
-Install the [Autosheet connector from the Claude connectors directory](https://claude.ai/directory/connectors/autosheet). Installing the connector makes Autosheet available in Claude and Claude Code.
+Install the [Autosheet connector from the Claude connectors directory](https://claude.ai/directory/connectors/autosheet). Installing the connector makes Autosheet available in Claude and in the Claude Code CLI when the CLI uses your Claude subscription for authentication.
 
 Follow the instructions for your Claude account type:
 
 - [Personal account](#claude-personal-account) — Free, Pro, or Max plan
 
 - [Organization account](#claude-organization-account) — Part of a team
+
+If you use the Claude Code CLI with an Anthropic API key or through a third-party provider, [add Autosheet MCP directly to the CLI](#claude-code-cli-with-an-anthropic-api-key-or-a-third-party-provider).
 
 #### Claude personal account
 
@@ -244,6 +246,28 @@ The Autosheet connector is now available to your organization members.
 1. Follow the on-screen instructions to authenticate to Autosheet MCP.
 
 You can now [use Autosheet](#using-autosheet) in Claude.
+
+#### Claude Code CLI with an Anthropic API key or a third-party provider
+
+The Claude Code CLI loads your Claude connectors only when it uses your Claude subscription for authentication. If you use the CLI with an Anthropic API key or through a third-party provider, such as Amazon Bedrock, add Autosheet MCP directly to the CLI:
+
+1. Open your terminal and run the following command:
+
+   ```bash
+   claude mcp add --transport http autosheet https://mcp.autosheet.com/mcp
+   ```
+
+   This adds the server for the current project only. To make the server available in all your projects, add `--scope user` to the command:
+
+   ```bash
+   claude mcp add --transport http autosheet https://mcp.autosheet.com/mcp --scope user
+   ```
+
+1. Start a new Claude Code CLI session.
+
+1. Run `/mcp`, select **autosheet**, and select **Authenticate**. Follow the on-screen instructions to authenticate to Autosheet MCP.
+
+You can now [use Autosheet](#using-autosheet) in the Claude Code CLI.
 
 ### Other compatible MCP clients
 
