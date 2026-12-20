@@ -8,7 +8,7 @@ Autosheet is developed by Talarian (https://talarian.io), a company incorporated
 
 ## MCP clients and the Google Sheets sidebar
 
-Autosheet can be used from any MCP client that supports remote MCP servers with OAuth. Compatible clients include ChatGPT, Codex, Claude, Claude Code, Cursor, Grok, Grok Bot, Muse, OpenClaw, Hermes, and more.
+Autosheet can be used from any MCP client that supports remote MCP servers over Streamable HTTP with OAuth. Compatible clients include ChatGPT, Codex, Claude, Claude Code, Cursor, Grok, Grok Bot, Muse, OpenClaw, Hermes, and more.
 
 The same agent is also available in the GPT for Sheets add-on (https://workspace.google.com/marketplace/app/gpt_for_sheets_%E2%80%93_autosheet/677318054654), which puts the agent chat in a sidebar next to the spreadsheet. Both use the same Autosheet account and credits.
 
