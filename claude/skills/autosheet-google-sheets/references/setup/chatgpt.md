@@ -1,6 +1,6 @@
 # Autosheet MCP setup: ChatGPT (chatgpt.md)
 
-Generated from the README at [https://github.com/run-autosheet/autosheet-mcp](https://github.com/run-autosheet/autosheet-mcp) (commit 764e1e3, 2026-10-10). Do not edit by hand.
+Generated from the README at [https://github.com/run-autosheet/autosheet-mcp](https://github.com/run-autosheet/autosheet-mcp). Do not edit by hand.
 
 Relay these steps to the user, written out. Do not add steps that aren't listed here.
 
@@ -8,7 +8,7 @@ Relay these steps to the user, written out. Do not add steps that aren't listed 
 
 To use Autosheet MCP you need:
 
-- An [Autosheet](https://autosheet.com/) account. You sign in with your Google account. Available usage or credits are required for agent work, but not for the sheet-copy tool. If you do not have an Autosheet account, the sign-in process automatically creates a free-trial account for you. Once the free trial has ended, [upgrade to a paid plan](https://autosheet.com/docs/admin/billing/subscription/manage-your-plan) to continue using the spreadsheet agent.
+- An [Autosheet](https://autosheet.com/) account. You sign in with your Google account. Agent work requires remaining usage or credits. The sheet-copy tool and the account tool use neither. If you do not have an Autosheet account, the sign-in process automatically creates a free-trial account for you. Once the free trial has ended, [upgrade to a paid plan](https://autosheet.com/docs/admin/billing/subscription/manage-your-plan) to continue using the spreadsheet agent.
 
 - Access to the Google Sheets spreadsheets you want Autosheet to work on. The spreadsheet agent requires edit access. The sheet-copy tool requires read access to the source and edit access to the destination. Autosheet accesses spreadsheets through your Google account.
 
@@ -32,15 +32,13 @@ Follow the instructions for your ChatGPT account type:
 
 1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
 
-    If you're in the browser, you can go directly to the [Autosheet plugin's directory listing](https://chatgpt.com/plugins/plugin_asdk_app_6aa196d5c8488191a3de00c74c9534ac), click Install plugin, and continue from step 5.
-
 2. In the sidebar, select Plugins.
 
 3. Search for Autosheet.
 
-4. Click the + button for Autosheet. In the ChatGPT desktop app, click Install instead.
+4. Click the + button for Autosheet.
 
-5. Click Continue to Autosheet.
+5. Click Connect Autosheet.
 
 6. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
@@ -76,33 +74,31 @@ The Autosheet plugin is now available to your workspace members. To connect to A
 
 #### Connect ChatGPT to Autosheet MCP
 
-- If the Autosheet plugin is not available in your workspace, ask your workspace admin or owner to add it. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](https://github.com/run-autosheet/autosheet-mcp#add-the-autosheet-plugin-to-your-chatgpt-workspace).
+1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
 
-- If the Autosheet plugin is available but not preinstalled in your workspace, follow the instructions in [ChatGPT personal account](https://github.com/run-autosheet/autosheet-mcp#chatgpt-personal-account).
+2. In the sidebar, select Plugins.
 
-- If the Autosheet plugin is preinstalled in your workspace:
+3. Search for Autosheet.
 
-    1. Sign in to ChatGPT in your browser or in the ChatGPT desktop app.
+    - If the Autosheet plugin is not available in your workspace, ask your workspace admin or owner to add it. They can follow the instructions in [Add the Autosheet plugin to your ChatGPT workspace](https://github.com/run-autosheet/autosheet-mcp#add-the-autosheet-plugin-to-your-chatgpt-workspace).
 
-        If you're in the browser, you can go directly to the [Autosheet plugin's directory listing](https://chatgpt.com/plugins/plugin_asdk_app_6aa196d5c8488191a3de00c74c9534ac), click Manage, and continue from step 5.
+    - If the Autosheet plugin is available but not preinstalled in your workspace, click the + button for Autosheet.
 
-    2. In the sidebar, select Plugins.
+    - If the Autosheet plugin is preinstalled in your workspace:
 
-    3. Under Installed, select Autosheet.
+        1. Click the ⋯ button for Autosheet and select Settings.
 
-    4. Click Manage.
+        2. Click Connect.
 
-    5. Click Connect.
+4. Click Continue to Autosheet.
 
-    6. Click Continue to Autosheet.
-
-    7. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
+5. Follow the on-screen instructions to authenticate to Autosheet MCP with your Google account.
 
 You can now [use Autosheet](https://github.com/run-autosheet/autosheet-mcp#using-autosheet) in ChatGPT as well as in Codex, including the Codex CLI.
 
 ## Troubleshooting connection problems
 
-Sign-in fails, or the client says Autosheet needs authentication. Run your client's sign-in step rather than retrying the spreadsheet request. In ChatGPT and Claude, sign in again from the plugin's or connector's settings. This also covers Codex and Claude Code when they're connected through ChatGPT or Claude. If sign-in succeeds but the client still reports a problem, start a new session or chat and try again.
+Sign-in fails, or your client says Autosheet needs authentication. Run your client's sign-in step rather than retrying the spreadsheet request. In ChatGPT and Claude, sign in again from the plugin's or connector's settings. This also covers Codex and Claude Code when they're connected through ChatGPT or Claude. If sign-in succeeds but your client still reports a problem, start a new session or chat and try again.
 
 Every tool call fails with a Google connection error. Connecting your client succeeds even when your Autosheet API key has no Google account attached, so the problem only shows up on the first tool call. Connect Google in the [Autosheet dashboard](https://dashboard.autosheet.com/), then try again.
 
