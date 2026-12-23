@@ -1,7 +1,7 @@
 {
   "name": "autosheet",
   "displayName": "Autosheet",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "description": "Work in Google Sheets with an agent: from everyday spreadsheet work (formulas, formatting, data cleanup, restructuring, charts, pivots) to multi-step large-scale workflows involving bulk processing with AI and web search (content generation, categorization, translation, enrichment, extraction, scoring) as well as consolidating sheets from multiple spreadsheets.",
   "author": {
     "name": "Talarian",
@@ -28,7 +28,7 @@
     "mcp"
   ],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/run-autosheet/autosheet-mcp",
+  "documentationUrl": "https://autosheet.com/docs/mcp",
   "supportUrl": "https://support.autosheet.com/hc/en-us/requests/new",
   "privacyPolicyUrl": "https://talarian.io/privacy-policy",
   "termsOfServiceUrl": "https://autosheet.com/terms",
