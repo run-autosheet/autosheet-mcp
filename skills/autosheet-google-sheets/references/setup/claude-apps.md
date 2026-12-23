@@ -1,64 +1,57 @@
 # Autosheet MCP setup: Claude (claude-apps.md)
 
-Generated from the README at [https://github.com/run-autosheet/autosheet-mcp](https://github.com/run-autosheet/autosheet-mcp). Do not edit by hand.
+Generated from the docs page at [https://autosheet.com/docs/mcp/connect/claude](https://autosheet.com/docs/mcp/connect/claude). Do not edit by hand.
 
 Relay these steps to the user, written out. Do not add steps that aren't listed here.
 
+Install the [Autosheet connector](https://claude.ai/directory/connectors/autosheet) to connect Claude to Autosheet MCP. Installing the connector makes Autosheet available in Claude and in the Claude Code CLI when the CLI uses your Claude subscription for authentication. If you use the Claude Code CLI with an Anthropic API key or through a third-party provider, [add the server directly to the CLI](https://autosheet.com/docs/mcp/connect/claude#add-the-server-directly-to-the-claude-code-cli).
+
 ## Before you start
 
-To use Autosheet MCP you need:
+To use Autosheet, you need:
 
-- An [Autosheet](https://autosheet.com/) account. You sign in with your Google account. Agent work requires remaining usage or credits. The sheet-copy tool and the account tool use neither. If you do not have an Autosheet account, the sign-in process automatically creates a free-trial account for you. Once the free trial has ended, [upgrade to a paid plan](https://autosheet.com/docs/admin/billing/subscription/manage-your-plan) to continue using the spreadsheet agent.
+- An Autosheet account. You sign in with your [Google account](https://autosheet.com/docs/gpt-for-sheets/setup/sign-in/with-google-account). If you do not have an Autosheet account, the sign-in process automatically creates a free-trial account for you. Agent work requires remaining usage or credits. The sheet-copy tool and the account tool use neither. Once the free trial has ended, [upgrade to a paid plan](https://autosheet.com/docs/admin/billing/subscription/manage-your-plan) to continue using Autosheet.
+- Access to the Google Sheets spreadsheets you want the agent to work on. To change a spreadsheet, the agent needs edit access. The sheet-copy tool requires read access to the source spreadsheet and edit access to the destination spreadsheet. Autosheet accesses spreadsheets through your Google account.
 
-- Access to the Google Sheets spreadsheets you want Autosheet to work on. The spreadsheet agent requires edit access. The sheet-copy tool requires read access to the source and edit access to the destination. Autosheet accesses spreadsheets through your Google account.
+Your [MCP client](https://autosheet.com/docs/resources/guides/concepts#mcp-client) authenticates to Autosheet MCP with OAuth. Autosheet opens a browser window for Google sign-in when authentication is required. Your client stores the authentication credentials and reuses them for subsequent tool calls.
 
-Signing in. Your client authenticates to Autosheet MCP with OAuth. Autosheet opens a browser window for Google sign-in when authentication is required. Your client stores the authentication credentials and reuses them for subsequent tool calls.
+Tip
 
-TIP
+The sign-in process creates an Autosheet API key. The key is how Autosheet MCP identifies you, so that the agent can reach the spreadsheets your Google account can access. You can manage the key in the [Autosheet dashboard](https://dashboard.autosheet.com/).
 
-The sign-in process creates an Autosheet API key. The key is how Autosheet MCP identifies you, so the agent can reach the spreadsheets your Google account can edit. You can manage the key in the [Autosheet dashboard](https://dashboard.autosheet.com/).
-
-## Claude
-
-Install the [Autosheet connector from the Claude connectors directory](https://claude.ai/directory/connectors/autosheet). Installing the connector makes Autosheet available in Claude and in the Claude Code CLI when the CLI uses your Claude subscription for authentication.
-
-Follow the instructions for your Claude account type:
-
-- [Personal account](https://github.com/run-autosheet/autosheet-mcp#claude-personal-account) — Free, Pro, or Max plan
-
-- [Organization account](https://github.com/run-autosheet/autosheet-mcp#claude-organization-account) — Part of a team
-
-If you use the Claude Code CLI with an Anthropic API key or through a third-party provider, [add Autosheet MCP directly to the CLI](https://github.com/run-autosheet/autosheet-mcp#claude-code-cli-with-an-anthropic-api-key-or-a-third-party-provider).
-
-### Claude personal account
+## Connect with a personal account
 
 1. Open Claude in your browser or in the Claude desktop app.
 
 2. In the sidebar, select Plugins.
 
-3. Search for Autosheet.
+3. Search for "Autosheet".
 
 4. Select Autosheet.
 
 5. In the Connectors section, click Connect for Autosheet.
 
-6. Follow the on-screen instructions to authenticate to Autosheet MCP.
+6. Follow the on-screen instructions to sign in to Autosheet.
 
-You can now [use Autosheet](https://github.com/run-autosheet/autosheet-mcp#using-autosheet) in Claude.
+You can now [use Autosheet](https://autosheet.com/docs/mcp/use) in Claude.
 
-### Claude organization account
+## Connect with an organization account
 
-An organization owner must first make the Autosheet connector available to organization members. Once the connector is available, members can individually authenticate to Autosheet MCP.
+A Claude organization owner must first make the Autosheet connector available to organization members. Once the connector is available, members can individually connect to Autosheet.
 
-#### Add the Autosheet connector to your Claude organization
+### Make the connector available to your organization
 
-If you're an organization owner:
+Prerequisites
+
+You are the owner of the organization.
+
+To make the Autosheet connector available to your organization:
 
 1. Open Claude in your browser or in the Claude desktop app.
 
 2. In the sidebar, select Plugins.
 
-3. Search for Autosheet.
+3. Search for "Autosheet".
 
 4. Select Autosheet.
 
@@ -66,33 +59,33 @@ If you're an organization owner:
 
 6. Click Make available to confirm.
 
-The Autosheet connector is now available to your organization members.
+The Autosheet connector is now available to your organization members. To connect to Autosheet, members can follow the instructions in [Connect to Autosheet](https://autosheet.com/docs/mcp/connect/claude#connect-to-autosheet).
 
-#### Connect Claude to Autosheet MCP
+### Connect to Autosheet
 
 1. Open Claude in your browser or in the Claude desktop app.
 
 2. In the sidebar, select Plugins.
 
-3. Search for Autosheet.
+3. Search for "Autosheet".
 
 4. Hover over Autosheet and click the + button.
 
-5. Follow the on-screen instructions to authenticate to Autosheet MCP.
+5. Follow the on-screen instructions to sign in to Autosheet.
 
-You can now [use Autosheet](https://github.com/run-autosheet/autosheet-mcp#using-autosheet) in Claude.
+You can now [use Autosheet](https://autosheet.com/docs/mcp/use) in Claude.
 
-### Claude Code CLI with an Anthropic API key or a third-party provider
+## Add the server directly to the Claude Code CLI
 
 The Claude Code CLI loads your Claude connectors only when it uses your Claude subscription for authentication. If you use the CLI with an Anthropic API key or through a third-party provider, such as Amazon Bedrock, add Autosheet MCP directly to the CLI:
 
-1. Open your terminal and run the following command:
+1. Open your terminal and add the server with the claude mcp add command:
 
     ```bash
     claude mcp add --transport http autosheet https://mcp.autosheet.com/mcp
     ```
 
-    This adds the server for the current project only. To make the server available in all your projects, add --scope user to the command:
+    The command adds the server for the current project only. To make the server available in all your projects, add --scope user to the command:
 
     ```bash
     claude mcp add --transport http autosheet https://mcp.autosheet.com/mcp --scope user
@@ -100,16 +93,48 @@ The Claude Code CLI loads your Claude connectors only when it uses your Claude s
 
 2. Start a new Claude Code CLI session.
 
-3. Run /mcp, select autosheet, and select Authenticate. Follow the on-screen instructions to authenticate to Autosheet MCP.
+3. Run /mcp, select autosheet, and select Authenticate.
 
-You can now [use Autosheet](https://github.com/run-autosheet/autosheet-mcp#using-autosheet) in the Claude Code CLI.
+4. Follow the on-screen instructions to sign in to Autosheet.
 
-## Troubleshooting connection problems
+You can now [use Autosheet](https://autosheet.com/docs/mcp/use) in the Claude Code CLI.
 
-Sign-in fails, or your client says Autosheet needs authentication. Run your client's sign-in step rather than retrying the spreadsheet request. In ChatGPT and Claude, sign in again from the plugin's or connector's settings. This also covers Codex and Claude Code when they're connected through ChatGPT or Claude. If sign-in succeeds but your client still reports a problem, start a new session or chat and try again.
+## Connection problems
 
-Claude cannot reach the server, but your network can. Remote connectors are brokered from Anthropic's servers, not from your machine. This is true in Claude Desktop and in Cowork as well. A firewall rule or VPN on your own machine is therefore not the cause, and allowing the address locally will not change the result.
+If you run into problems while connecting, check the following solutions. For other issues, see the [troubleshooting guide](https://autosheet.com/docs/mcp/troubleshooting).
 
-Every tool call fails with a Google connection error. Connecting your client succeeds even when your Autosheet API key has no Google account attached, so the problem only shows up on the first tool call. Connect Google in the [Autosheet dashboard](https://dashboard.autosheet.com/), then try again.
+### I can't sign in, or my client says Autosheet needs authentication
 
-Problems with your client itself. If your client will not add the connector or plugin, does not pick up its configuration file, does not recognize a command, or does not show the setup screens described here, that is a client-side problem rather than an Autosheet problem. Client interfaces change, so yours may differ from what is described here. Check your client's own documentation.
+Problem: Sign-in fails, or your client says that Autosheet needs authentication.
+
+Solution
+
+Run your client's sign-in step instead of retrying the spreadsheet request.
+
+If sign-in succeeds but your client still reports a problem, start a new session or chat and try again.
+
+### My client says Autosheet was disconnected
+
+Problem: Tool calls fail, and your client says that Autosheet was disconnected.
+
+Solution
+
+Run your client's sign-in step again, and then send the request again. When Google asks for permissions, keep the Google Sheets permission selected. Sign-in fails without it.
+
+### My client doesn't work as described
+
+Problem: Your client does not add the plugin or connector, does not pick up its configuration file, does not recognize a command, or does not show the setup screens described in this documentation.
+
+Solution
+
+These are problems with the client, not with Autosheet. Client interfaces change, so yours may differ from what is described here. Check your client's own documentation.
+
+### Claude can't reach the server, but my network can
+
+Problem: Claude cannot reach Autosheet MCP, although the server is reachable from your network.
+
+Explanation
+
+Claude connects to remote connectors from Anthropic's servers, not from your machine. This is true in Claude Desktop and in Cowork as well. A firewall rule or VPN on your own machine is therefore not the cause, and allowing the server address locally does not change the result.
+
+This does not apply if you added the server directly to the Claude Code CLI, which connects from your machine.
